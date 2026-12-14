@@ -903,6 +903,8 @@ html body .qdone[hidden], html body .qnav[hidden], html body .qtop[hidden] { dis
 .q-bm .caption { font-size:12px; }
 .qdone p { color:var(--ink-muted); max-width:60ch; }
 .qdone .qdone-cta { display:flex; flex-wrap:wrap; gap:var(--s3); margin-top:var(--s2); }
+.qwho-back { background:none; border:0; padding:var(--s1) 0; color:var(--ink-muted); font:600 14px/20px var(--font-body); cursor:pointer; }
+.qwho-back:hover { color:var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   html body #pmf-form .q.is-active { animation:qin .35s ease both; }
   html body #pmf-form .q.is-active.from-left { animation-name:qinl; }
@@ -1737,13 +1739,18 @@ html.svc-lock { overflow:hidden; }
   var qDoneEl = document.createElement("div"); qDoneEl.className = "qdone"; qDoneEl.hidden = true;
   qDoneEl.innerHTML = '<p class="eyebrow">All 8 questions answered</p><h3 id="q-done-h"></h3><p id="q-done-t"></p><div class="q-bm" id="q-done-bm" hidden><p class="q-bm-t" id="q-done-bm-t"></p><div class="q-bm-bar" aria-hidden="true"><i id="q-done-bm-i"></i></div><p class="q-bm-s" id="q-done-bm-s" hidden></p></div><div class="qdone-cta"><button type="button" class="btn btn--secondary" id="q-review">Review answers</button><button type="button" class="btn btn--secondary" id="q-restart">Start over</button></div><div class="qmail" id="q-mail-box"><p class="qmail-h">Do you want more information about the Academy? Leave us your email and we’ll send it to you.</p><div class="qmail-row" id="q-mail-row"><input type="email" id="q-mail" autocomplete="email" inputmode="email" placeholder="you@company.ch" aria-label="Your email address"><button type="button" class="btn btn--primary" id="q-mail-send">Send me the info <span class="arr" aria-hidden="true">→</span></button></div><p class="qmail-err" id="q-mail-err" role="alert" hidden>Please enter a valid email address.</p><p class="caption" id="q-mail-note">We only use your email to send you information about the Academy. <a href="privacy.html">Privacy policy</a></p></div>';
   form.appendChild(qDoneEl);
+  // Last step: startup or just a test? Only startup results go to the Google Sheet
+  var qWhoEl = document.createElement("div"); qWhoEl.className = "qdone qwho"; qWhoEl.hidden = true;
+  qWhoEl.innerHTML = '<p class="eyebrow">One last question</p><h3>Are you a startup, or was this just a test?</h3><p>Only startup results are included in our anonymous benchmark.</p><div class="qdone-cta"><button type="button" class="btn btn--primary" data-who="startup">I’m a startup <span class="arr" aria-hidden="true">→</span></button><button type="button" class="btn btn--secondary" data-who="test">Just a test</button></div><button type="button" class="qwho-back" id="q-who-back">← Back</button>';
+  form.appendChild(qWhoEl);
+  var pmfWho = "";
   var qCur = 0, advTimer;
   function answered(i) { return !!sets[i].querySelector("input:checked"); }
   function allDone() { for (var i = 0; i < sets.length; i++) if (!answered(i)) return false; return true; }
   function show(i, back) {
     clearTimeout(advTimer);
     qCur = Math.max(0, Math.min(sets.length - 1, i));
-    qDoneEl.hidden = true; qNavEl.hidden = false; qTopEl.hidden = false;
+    qDoneEl.hidden = true; qWhoEl.hidden = true; qNavEl.hidden = false; qTopEl.hidden = false;
     sets.forEach(function (fs, k) { fs.classList.toggle("is-active", k === qCur); fs.classList.toggle("from-left", k === qCur && !!back); });
     $("q-now").textContent = qCur + 1;
     var n = 0; for (var k = 0; k < sets.length; k++) if (answered(k)) n++;
@@ -1752,10 +1759,23 @@ html.svc-lock { overflow:hidden; }
     $("q-next").disabled = !answered(qCur);
     $("q-next").textContent = qCur === sets.length - 1 ? "See result →" : "Next →";
   }
-  function showDone() {
+  function showWho() {
     clearTimeout(advTimer);
     sets.forEach(function (fs) { fs.classList.remove("is-active"); });
-    qNavEl.hidden = true; qTopEl.hidden = true; qDoneEl.hidden = false;
+    qNavEl.hidden = true; qTopEl.hidden = true; qDoneEl.hidden = true; qWhoEl.hidden = false;
+  }
+  qWhoEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-who]"); if (!b) return;
+    pmfWho = b.getAttribute("data-who");
+    if (window.pmfTrack) window.pmfTrack("pmf_check_who", { who: pmfWho });
+    showDone();
+  });
+  function showDone() {
+    clearTimeout(advTimer);
+    if (!pmfWho) return showWho();
+    if (pmfWho === "startup") sendResult();
+    sets.forEach(function (fs) { fs.classList.remove("is-active"); });
+    qNavEl.hidden = true; qTopEl.hidden = true; qWhoEl.hidden = true; qDoneEl.hidden = false;
     $("q-done-h").textContent = $("score-val").textContent + "/100 · " + $("score-head").textContent;
     $("q-done-t").textContent = $("score-text").textContent;
     benchmark();
@@ -1814,6 +1834,7 @@ html.svc-lock { overflow:hidden; }
   $("q-prev").addEventListener("click", function () { show(qCur - 1, true); });
   $("q-next").addEventListener("click", function () { if (qCur === sets.length - 1 && allDone()) showDone(); else show(qCur + 1); });
   $("q-review").addEventListener("click", function () { show(0, true); });
+  $("q-who-back").addEventListener("click", function () { show(sets.length - 1, true); });
   $("q-restart").addEventListener("click", function () { $("reset").click(); });
   function sendMail() {
     var v = $("q-mail").value.trim();
@@ -1871,7 +1892,7 @@ html.svc-lock { overflow:hidden; }
 
   // Send completed PMF Check results anonymously to Google Sheets (Apps Script web app)
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbyorLfrS7hovKeoVp7q4wq5a2_6HbPLWCLPhYzQv2oLQ_x8uyH5fLAReh-7gSYgMr14fw/exec";
-  var sentKey = "", sendTimer, visitorId = "";
+  var sentKey = "", visitorId = "";
   try { visitorId = localStorage.getItem("pmfcheck_id") || ""; } catch (e) {}
   if (!visitorId) {
     visitorId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -1891,7 +1912,6 @@ html.svc-lock { overflow:hidden; }
     var payload = { id: visitorId, answers: ans, sum: sum, score: pct, result: $("score-head").textContent, page: location.href.split("#")[0] };
     try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {}
   }
-  form.addEventListener("change", function () { clearTimeout(sendTimer); sendTimer = setTimeout(sendResult, 2500); });
   var trackedKey = "";
   form.addEventListener("change", function () {
     var ans = []; for (var i = 0; i < sets.length; i++) { var c = sets[i].querySelector("input:checked"); if (!c) return; ans.push(c.value); }
@@ -1899,7 +1919,7 @@ html.svc-lock { overflow:hidden; }
     var sum = ans.reduce(function (a, b) { return a + Number(b); }, 0);
     if (window.pmfTrack) window.pmfTrack("pmf_check_complete", { score: Math.round(sum / 24 * 100), result: $("score-head").textContent });
   });
-  $("reset").addEventListener("click", function () { form.reset(); update(); show(0, true); });
+  $("reset").addEventListener("click", function () { form.reset(); pmfWho = ""; update(); show(0, true); });
 
 
   // Testimonials: random order, show 6, button to show all
