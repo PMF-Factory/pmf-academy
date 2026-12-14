@@ -1815,7 +1815,7 @@ html.svc-lock { overflow:hidden; }
     }
     if (bmCache) return render(bmCache);
     if (!window.fetch || !SHEET_URL) return;
-    fetch(SHEET_URL + "?stats=1&id=" + encodeURIComponent(visitorId))
+    fetch(SHEET_URL + "?stats=1" + (visitorId ? "&id=" + encodeURIComponent(visitorId) : ""))
       .then(function (r) { return r.json(); })
       .then(function (d) { bmCache = d; render(d); })
       .catch(function () {});
@@ -1894,9 +1894,13 @@ html.svc-lock { overflow:hidden; }
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbyorLfrS7hovKeoVp7q4wq5a2_6HbPLWCLPhYzQv2oLQ_x8uyH5fLAReh-7gSYgMr14fw/exec";
   var sentKey = "", visitorId = "";
   try { visitorId = localStorage.getItem("pmfcheck_id") || ""; } catch (e) {}
-  if (!visitorId) {
-    visitorId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
-    try { localStorage.setItem("pmfcheck_id", visitorId); } catch (e) {}
+  // The anonymous ID is only created and stored when a startup submits a result (never for tests)
+  function getVisitorId() {
+    if (!visitorId) {
+      visitorId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+      try { localStorage.setItem("pmfcheck_id", visitorId); } catch (e) {}
+    }
+    return visitorId;
   }
   function sendResult() {
     var ans = [], sum = 0;
@@ -1906,10 +1910,10 @@ html.svc-lock { overflow:hidden; }
       ans.push(Number(c.value)); sum += Number(c.value);
     }
     var key = ans.join("");
-    if (!SHEET_URL || key === sentKey) return;
+    if (!SHEET_URL || key === sentKey || pmfWho !== "startup") return;
     sentKey = key;
     var pct = Math.round(sum / 24 * 100);
-    var payload = { id: visitorId, answers: ans, sum: sum, score: pct, result: $("score-head").textContent, page: location.href.split("#")[0] };
+    var payload = { id: getVisitorId(), answers: ans, sum: sum, score: pct, result: $("score-head").textContent, page: location.href.split("#")[0] };
     try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {}
   }
   var trackedKey = "";
