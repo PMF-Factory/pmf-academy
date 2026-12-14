@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://michaelsauter.notion.site; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com https://*.hs-scripts.com https://*.hscollectedforms.net https://*.hs-banner.com https://*.hs-analytics.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.hsforms.com https://*.hsforms.net https://*.hubspot.com https://*.hubspotusercontent-eu1.net; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.hsforms.com https://*.hsforms.net https://*.hubspot.com https://*.hubapi.com; frame-src https://michaelsauter.notion.site https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com; form-action 'self' https://*.hsforms.com https://*.hubspot.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{if(!sessionStorage.getItem("pmf_intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro");}catch(e){}</script>
@@ -90,7 +90,7 @@
   {
    "@type": "Course",
    "@id": "https://www.pmf-academy.ch/#program",
-   "name": "Swiss PMF Academy – 6-Month PMF Impact Program",
+   "name": "Swiss PMF Academy – 6-Month PMF Sprint Program",
    "url": "https://www.pmf-academy.ch/#program",
    "description": "A six-month sprint program for established B2B startups (2–7 years in business, CHF 200k–2.5M revenue) to nail Product-Market Fit and make growth repeatable and predictable: 2 kick-off workshop days, 7 guided growth sprints with expert input, and an Investor Demo Day. Only 10 startups are selected.",
    "provider": {
@@ -201,7 +201,7 @@
      "name": "When and where does the program take place?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The program runs from March to August 2027. In-person days take place in Zurich; the other sprints are online. Sprint sessions take place on Friday afternoons, about three weeks apart: in Zurich from 13:30 to 17:00, online from 14:30 to 16:30. 4 & 5 March Kick-off (2 days) Zurich 26 March Sprint 1 Online 16 April Sprint 2 Zurich 5 May Sprint 3 Online 28 May Sprint 4 Online 18 June Sprint 5 Zurich 2 July Sprint 6 Online 13 August Sprint 7 Online 19 August Investor Demo Day Zurich"
+      "text": "The program runs from March to August 2027. In-person days take place in Zurich; the other sprints are online. Sprint sessions mostly take place on Friday afternoons (Sprint 3 on Wednesday, 5 May), about three weeks apart: in Zurich from 13:30 to 17:00, online from 14:30 to 16:30. 4 & 5 March Kick-off (2 days) Zurich 26 March Sprint 1 Online 16 April Sprint 2 Zurich 5 May Sprint 3 Online 28 May Sprint 4 Online 18 June Sprint 5 Zurich 2 July Sprint 6 Online 13 August Sprint 7 Online 19 August Investor Demo Day Zurich"
      }
     },
     {
@@ -209,7 +209,7 @@
      "name": "How is the program structured?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Two kick-off days give you the essential tools, methods and frameworks. In seven growth sprints, you experiment, acquire customers and learn from experts and peers. At the Demo Day, you present your case and pitch to selected investors."
+      "text": "Two kick-off days give you the essential tools, methods and frameworks. In seven growth sprints, you experiment, acquire customers and learn from experts and peers. At the Demo Day, you present your case and pitch to SICTIC investors."
      }
     },
     {
@@ -274,6 +274,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Fill in the short information form on the website. We get back to you and arrange a 20-minute call with Michael Sauter to see whether the academy is the right next step."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are there scholarships?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The SVC Foundation for Entrepreneurship provides up to 10 scholarships of CHF 1,500 per person (up to CHF 3,000 per startup) for selected entrepreneurs with less than ten years of entrepreneurial experience or younger than 35. Applications are reviewed on a first-come, first-reviewed basis until all scholarships are awarded."
      }
     },
     {
@@ -833,6 +841,14 @@ html body .hero h1 em { white-space:nowrap; }
 .cells i[data-v="3"] { background:var(--red); }
 .score .reset { justify-self:start; background:none; border:1px solid color-mix(in srgb, var(--paper) 45%, var(--ink)); color:var(--paper); padding:var(--s2) var(--s4); border-radius:2px; font:600 14px/20px var(--font-body); cursor:pointer; }
 .score .reset:hover { border-color:var(--paper); }
+.qmail { margin-top:var(--s6); padding-top:var(--s6); border-top:1px solid var(--line); display:grid; gap:var(--s3); }
+.qmail-h { font:600 17px/24px var(--font-body); color:var(--ink); max-width:60ch; }
+.qmail-row { display:flex; flex-wrap:wrap; gap:var(--s2); }
+.qmail-row[hidden] { display:none; }
+.qmail-row input { flex:1 1 240px; min-width:0; max-width:420px; font:400 16px/24px var(--font-body); color:var(--ink); background:var(--paper); border:1px solid var(--line-strong); border-radius:0; padding:var(--s2) var(--s3); }
+.qmail-row input:focus { outline:2px solid var(--focus); outline-offset:1px; border-color:var(--ink); }
+.qmail-err { color:var(--red); font-size:14px; line-height:20px; }
+.qmail .caption a { color:inherit; }
 /* compact score bar */
 html body .score { position:static; margin-top:var(--s4); padding:var(--s3) 20px; gap:var(--s2) 20px; grid-template-columns:auto 1fr; align-items:center; }
 html body .score .big { font-size:40px; }
@@ -871,6 +887,16 @@ html body #pmf-form .opts { max-width:560px; margin-inline:0; width:100%; }
 .qdone { display:grid; gap:var(--s3); justify-items:start; }
 html body .qdone[hidden], html body .qnav[hidden], html body .qtop[hidden] { display:none; }
 .qdone h3 { font:700 clamp(24px, 3vw, 32px)/1.2 var(--font-display); letter-spacing:-.01em; }
+.q-bm { width:100%; max-width:520px; display:grid; gap:var(--s2); margin-top:var(--s2); padding:var(--s4); background:var(--surface); border-left:3px solid var(--red); }
+.q-bm[hidden] { display:none; }
+.q-bm-t { color:var(--ink) !important; font-size:16px; line-height:24px; }
+.q-bm-t b { color:var(--red); font:700 20px/1 var(--font-display); }
+.q-bm-bar { position:relative; height:8px; background:linear-gradient(90deg, color-mix(in srgb, var(--red) 15%, var(--paper)), var(--red)); margin:var(--s2) 0 var(--s1); }
+.q-bm-bar i { position:absolute; top:-5px; width:4px; height:18px; margin-left:-2px; background:var(--ink); left:0; transition:left .6s ease; }
+.q-bm-s { color:var(--ink) !important; font-size:15px; line-height:22px; padding-top:var(--s2); border-top:1px solid var(--line); margin-top:var(--s1); }
+.q-bm-s[hidden] { display:none; }
+.q-bm-s b { font-weight:600; }
+.q-bm .caption { font-size:12px; }
 .qdone p { color:var(--ink-muted); max-width:60ch; }
 .qdone .qdone-cta { display:flex; flex-wrap:wrap; gap:var(--s3); margin-top:var(--s2); }
 @media (prefers-reduced-motion: no-preference) {
@@ -1033,6 +1059,68 @@ footer .brand { font-size:15px; color:var(--ink); }
 /* Mobile overflow fix: calculator fits on 320px phones */
 .money > *, .calc, .field { min-width:0; }
 .money-in input { width:100%; }
+
+/* Scholarships (SVC Foundation) */
+.badge--svc { background:var(--paper); border-color:var(--red); color:var(--red); text-decoration:none; }
+.badge--svc:hover { background:var(--red-soft); }
+.logo-svc { height:54px; width:auto; display:block; }
+.svc-note { margin-top:var(--s4); font-size:16px; line-height:24px; color:var(--ink-muted); background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--red); padding:var(--s3) var(--s4); }
+.svc-note b { color:var(--ink); } .svc-note a { color:var(--ink); font-weight:600; text-underline-offset:3px; }
+.sch-head { display:grid; gap:var(--s8); align-items:end; margin-bottom:var(--s8); }
+@media (min-width:900px) { .sch-head { grid-template-columns:minmax(0,1fr) auto; } }
+.sch-head .sec-head { margin-bottom:0; }
+.sch-by { display:grid; gap:var(--s2); justify-items:start; text-decoration:none; }
+.sch-by .logo-svc { height:64px; }
+.sch-facts { list-style:none; margin:0 0 var(--s8); padding:0; display:grid; grid-template-columns:repeat(2, 1fr); gap:2px; background:var(--line); border:2px solid var(--line); }
+@media (min-width:900px) { .sch-facts { grid-template-columns:repeat(4, 1fr); } }
+.sch-facts li { background:var(--paper); padding:var(--s6); display:grid; gap:var(--s1); align-content:start; }
+.sch-facts b { font:700 clamp(26px,3vw,36px)/1.1 var(--font-display); letter-spacing:-.02em; color:var(--red); }
+.sch-facts span { font-size:15px; line-height:22px; color:var(--ink-muted); }
+.sch-facts .sch-red { justify-self:start; margin-top:var(--s2); font:600 13px/18px var(--font-body); color:var(--red); background:var(--red-soft); padding:2px var(--s2); }
+.sch-crit-h { font-size:22px; line-height:28px; margin-bottom:var(--s4); }
+.sch-rule { margin-top:var(--s4); font-size:14px; line-height:20px; color:var(--ink-muted); max-width:80ch; }
+.sch-cta { margin-top:var(--s8); display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3) var(--s6); }
+.sch-cta .caption { font-size:14px; }
+.svc-modal { width:min(720px, calc(100vw - 24px)); max-height:calc(100dvh - 24px); padding:0; border:0; border-top:4px solid var(--red); background:#fff; color:#14171a; box-shadow:0 30px 80px rgba(0,0,0,.35); overflow:hidden; }
+.svc-modal[open] { display:flex; flex-direction:column; }
+.svc-modal::backdrop { background:rgba(20,23,26,.6); backdrop-filter:blur(2px); }
+.svc-modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s4); padding:var(--s6) var(--s6) var(--s4); border-bottom:1px solid #e6e8ea; }
+.svc-modal-head h3 { font-size:24px; line-height:30px; color:#14171a; }
+.svc-modal-x { flex:none; width:40px; height:40px; border:1px solid #d5d9dd; background:#fff; color:#14171a; font:400 26px/1 var(--font-body); cursor:pointer; border-radius:2px; }
+.svc-modal-x:hover { border-color:#14171a; }
+.svc-modal-body { overflow:auto; padding:var(--s6); -webkit-overflow-scrolling:touch; }
+.svc-modal-body .caption { color:#565e66; } .svc-modal-body .caption a { color:#14171a; font-weight:600; }
+.svc-fallback { margin-top:var(--s4); }
+html.svc-lock { overflow:hidden; }
+@media (max-width:599px) { .svc-modal-head, .svc-modal-body { padding:var(--s4); } }
+.svc-hero { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:var(--s4) var(--s6); max-width:760px; padding:var(--s4) var(--s6); background:var(--ink); color:var(--paper); text-decoration:none; border-left:6px solid var(--red); box-shadow:0 14px 32px rgba(20,23,26,.18); transition:transform .15s ease, box-shadow .15s ease; }
+.svc-hero:hover { transform:translateY(-2px); box-shadow:0 18px 40px rgba(20,23,26,.26); }
+.svc-hero-logo { height:64px; width:auto; display:block; background:#fff; padding:8px 12px; box-sizing:content-box; }
+.svc-hero-txt { display:grid; gap:2px; min-width:0; }
+.svc-hero-k { font:600 12px/16px var(--font-body); letter-spacing:.12em; text-transform:uppercase; color:#ff6b62; }
+.svc-hero-txt b { font:700 clamp(20px,2.2vw,26px)/1.2 var(--font-display); letter-spacing:-.01em; }
+.svc-hero-s strong { color:#fff; font-weight:600; }
+.svc-hero-s { font-size:14px; line-height:20px; color:color-mix(in srgb, var(--paper) 72%, var(--ink)); }
+.svc-hero-go { width:44px; height:44px; display:grid; place-items:center; background:var(--red); color:#fff; font:700 22px/1 var(--font-mono); }
+@media (max-width:640px) { .svc-hero { grid-template-columns:1fr auto; padding:var(--s4); } .svc-hero-logo { grid-column:1 / -1; height:48px; } .svc-hero-go { width:36px; height:36px; font-size:18px; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .svc-hero { background:#050607; box-shadow:0 0 0 1px #2a2e33; } }
+:root[data-theme="dark"] .svc-hero { background:#050607; box-shadow:0 0 0 1px #2a2e33; }
+.sch-urgent { margin-top:var(--s6); display:grid; grid-template-columns:1fr; gap:var(--s2) var(--s6); align-items:center; padding:var(--s4) var(--s6); background:var(--red-soft); border-left:4px solid var(--red); }
+@media (min-width:900px) { .sch-urgent { grid-template-columns:auto 1fr; } }
+.sch-urgent-k { font:700 18px/24px var(--font-display); color:var(--red); white-space:nowrap; }
+.sch-urgent p { font-size:16px; line-height:24px; color:var(--ink); }
+/* FAQ polish */
+#faq .faq { border-top:2px solid var(--ink); }
+#faq .faq details { padding-inline:var(--s3); transition:background-color .15s linear; }
+@media (min-width:760px) { #faq .faq details { padding-inline:var(--s4); } }
+#faq .faq details:last-child { border-bottom:1px solid var(--line); }
+#faq .faq details:hover { background:color-mix(in srgb, var(--surface) 60%, transparent); }
+#faq .faq details[open] { background:var(--surface); }
+#faq .faq summary { align-items:center; }
+#faq .faq summary::after { content:"+"; flex:none; display:grid; place-items:center; width:32px; height:32px; border:1px solid var(--line-strong); border-radius:2px; font:700 22px/1 var(--font-display); color:var(--red); transform:none; transition:background-color .15s linear, border-color .15s linear, color .15s linear; }
+#faq .faq details:hover summary::after { border-color:var(--ink); }
+#faq .faq details[open] summary::after { content:"−"; transform:none; background:var(--red); border-color:var(--red); color:var(--on-red); }
+#faq .faq-group h3 { margin-bottom:var(--s4); }
 </style>
 
 </head>
@@ -1066,6 +1154,11 @@ footer .brand { font-size:15px; color:var(--ink); }
         <h1>Nail your PMF. <em>Accelerate your growth.</em></h1>
         <p class="hook">You have customers and revenue, but growth is harder than it should be?</p>
         <p class="lead">Looking for more pull than push? Startups with a clear Product-Market Fit (PMF) grow <strong class="hl">20× faster</strong>* than those that scale prematurely. The <strong>entrepreneur program</strong> equips you with a systematic method for strengthening your own PMF and assists you over six months. Along the way, you’ll learn what worked for <strong>serial entrepreneurs and unicorn founders</strong>. The program ends with a Demo Day, where you get the opportunity to present your case to SICTIC investors.</p>
+        <a class="svc-hero" href="#scholarships">
+          <img class="svc-hero-logo" src="images/svc-stiftung-logo-color.svg" width="196" height="70" alt="SVC Foundation for Entrepreneurship">
+          <span class="svc-hero-txt"><span class="svc-hero-k">The first 10 benefit from a scholarship</span><b>Benefit from the SVC scholarships</b><span class="svc-hero-s"><strong>Do you fit the criteria? First come, first served.</strong> Up to 50% of the price is covered.</span></span>
+          <span class="svc-hero-go" aria-hidden="true">→</span>
+        </a>
     <figure class="hero-art pmf-hover" id="pmf-hover">
           <img fetchpriority="high" decoding="async" src="images/pmf-mountain-product-market-fit.webp" width="958" height="461" alt="A founder pushes a boulder up a mountain towards a red flag labelled Product-Market Fit. Before the summit: Don't die! After it: repeatable, predictable growth.">
           <div class="sig sig--no">
@@ -1102,7 +1195,7 @@ footer .brand { font-size:15px; color:var(--ink); }
           </a>
           <a href="https://www.pmf-factory.com" target="_blank" rel="noopener" aria-label="PMF Factory"><svg class="logo-pmff" role="img" aria-label="PMF Factory" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 702.20588 264.70588"><path d="M297.98225,123.61942V78.81961h24.67481a15.99365,15.99365,0,0,1,7.66943,1.856,14.76426,14.76426,0,0,1,5.53516,5.05567,12.93592,12.93592,0,0,1,2.06738,7.168,13.27034,13.27034,0,0,1-2.20068,7.48829,15.86381,15.86381,0,0,1-5.83545,5.27978,16.84259,16.84259,0,0,1-8.10254,1.95215H306.65169v16Zm8.66944-23.68018h14.20507a8.42782,8.42782,0,0,0,3.96778-.96,7.80549,7.80549,0,0,0,2.90088-2.52783,6.06472,6.06472,0,0,0,1.06738-3.48779,5.39552,5.39552,0,0,0-1.06738-3.29639,7.5031,7.5031,0,0,0-2.90088-2.30371,9.19192,9.19192,0,0,0-3.96778-.86426H306.65169Z"/><path d="M355.0013,123.61942V78.81961h8.20361l19.73828,25.728h-4.26758l19.80664-25.728h8.07031v44.79981h-8.60351V106.4036q0-5.50342.26758-10.144a85.38991,85.38991,0,0,1,1.0664-9.376l.9336,2.87988-17.33985,21.6958h-4.40039L361.33577,89.82743l.93554-2.94385q.73243,4.60767,1.03321,9.24805.29883,4.64063.29883,10.272v17.21582Z"/><path d="M426.75764,123.61942V78.81961h8.66992v44.79981Zm3.46778-17.98389V98.08329h29.74316v7.55224ZM430.826,86.4993V78.81961h32.01074V86.4993Z"/><path d="M297.98225,183.20389v-44.7998h8.66944v44.7998ZM301.45,165.21952v-7.55176h29.74365v7.55176Zm.60009-19.13575v-7.67968h32.01075v7.67968Z"/><path d="M341.93,183.20389l21.207-44.7998h8.87011l21.07325,44.7998h-9.20313l-13.2041-27.9043q-.46728-1.15135-1.06738-2.52734-.59913-1.37549-1.2002-2.78418-.60059-1.40772-1.13379-2.84863-.53466-1.43994-.93359-2.5918l2.06738-.06347q-.46728,1.34325-1,2.78417-.53466,1.44-1.13379,2.84766-.60058,1.40772-1.20019,2.71973-.60059,1.3125-1.13379,2.65625l-13.20459,27.71191Zm9.47021-9.85644,3.13428-7.23145h25.4082l2.001,7.23145Z"/><path d="M428.9593,183.84354a31.31478,31.31478,0,0,1-10.26953-1.63184,24.07625,24.07625,0,0,1-8.23633-4.73535,22.557,22.557,0,0,1-5.502-7.36035,21.75585,21.75585,0,0,1-2.001-9.376,20.32842,20.32842,0,0,1,2.06739-9.12011,23.17962,23.17962,0,0,1,5.63574-7.2959,25.714,25.714,0,0,1,8.30273-4.79981,31.073,31.073,0,0,1,18.03907-.67187,33.29055,33.29055,0,0,1,6.90234,2.6875,23.17614,23.17614,0,0,1,5.20215,3.64844l-5.20215,6.52734a27.45171,27.45171,0,0,0-4.36816-3.10352,21.42778,21.42778,0,0,0-5.002-2.04785,22.14352,22.14352,0,0,0-5.835-.73632,19.4857,19.4857,0,0,0-6.33594,1.02441,16.65758,16.65758,0,0,0-5.36816,3.00781,14.98619,14.98619,0,0,0-3.76758,4.73535,13.49438,13.49438,0,0,0-1.40039,6.208,13.84265,13.84265,0,0,0,1.43359,6.43262,14.17564,14.17564,0,0,0,3.93458,4.73535,18.07043,18.07043,0,0,0,5.73535,2.97656,22.5151,22.5151,0,0,0,6.83593,1.02344,19.74756,19.74756,0,0,0,6.03516-.86328,23.75322,23.75322,0,0,0,4.86816-2.14453,31.95945,31.95945,0,0,0,3.90137-2.6875l4.20117,6.65527a24.1847,24.1847,0,0,1-4.86816,3.2002,34.74545,34.74545,0,0,1-6.93555,2.65625A30.2518,30.2518,0,0,1,428.9593,183.84354Z"/><path d="M477.10969,183.20389V146.08377H460.83723v-7.67968H502.5179v7.67968H485.77864v37.12012Z"/><path d="M539.597,183.84354a31.1852,31.1852,0,0,1-10.66992-1.75977,26.817,26.817,0,0,1-8.50293-4.8955,21.85855,21.85855,0,0,1-5.60157-7.32813,22.1186,22.1186,0,0,1,0-18.24023,21.86813,21.86813,0,0,1,5.60157-7.32813,26.8541,26.8541,0,0,1,8.50293-4.89551,31.16212,31.16212,0,0,1,10.66992-1.76074,31.90378,31.90378,0,0,1,10.7373,1.72852,25.67829,25.67829,0,0,1,8.46973,4.89551,22.84231,22.84231,0,0,1,5.60156,7.36035,21.78443,21.78443,0,0,1,0,18.24023,22.81788,22.81788,0,0,1-5.60156,7.35938,25.68039,25.68039,0,0,1-8.46973,4.89648A31.90417,31.90417,0,0,1,539.597,183.84354Zm0-7.93555a21.44908,21.44908,0,0,0,7.23633-1.15234,17.8383,17.8383,0,0,0,5.668-3.23145,14.81524,14.81524,0,0,0,3.76855-4.832,13.94606,13.94606,0,0,0,0-11.90429,14.82548,14.82548,0,0,0-3.76855-4.832,17.87771,17.87771,0,0,0-5.668-3.23242,23.10423,23.10423,0,0,0-14.40528,0,17.67175,17.67175,0,0,0-5.70215,3.2002,14.29478,14.29478,0,0,0-3.70117,4.7998,14.49809,14.49809,0,0,0,0,12,14.17351,14.17351,0,0,0,3.70117,4.832,17.61731,17.61731,0,0,0,5.70215,3.2002A21.60259,21.60259,0,0,0,539.597,175.908Z"/><path d="M583.61165,183.20389v-44.7998h24.74121a17.18733,17.18733,0,0,1,8.00293,1.82422,14.63183,14.63183,0,0,1,5.63574,5.02343,13.39833,13.39833,0,0,1-.10059,14.56055,15.574,15.574,0,0,1-5.90136,5.21582,17.62809,17.62809,0,0,1-8.23633,1.91992H592.08137v16.25586Zm8.46972-23.48828h15.13868a8.59672,8.59672,0,0,0,4.001-.92773,7.24549,7.24549,0,0,0,2.834-2.52832,6.45672,6.45672,0,0,0,1.03418-3.584,5.753,5.753,0,0,0-1.10059-3.4873,7.65342,7.65342,0,0,0-3.03418-2.40039,10.2039,10.2039,0,0,0-4.335-.89551H592.08137Zm23.94141,23.48828-14.40527-20.22363,9.13671-1.60059,15.73829,21.88867Z"/><path d="M656.23567,183.20389V162.33963l1,4.28809-22.80762-28.22363H645.432l16.80566,21.63183-3.06738-.12793,16.07227-21.5039h10.13671L664.305,165.79569l.60058-3.96777v21.376Z"/><path d="M270.66115,130.0708l-29.18994-51.25H181.54115l-1.42,2.5-27.71,48.75-1.45,2.55,1.52,2.45,28.44,46.06,1.52,2.47h60.24l27.98-48.53,1.43-2.49Zm-113.81,2.36h0q13.075-23.025,26.15-46.05l26.32,46.05h0l-25.55,43.81Q170.31118,154.33578,156.85115,132.43078Zm82.94,46.17005h-51.6l25.38-43.53h51.32Zm-26.21-48.53-26.28-46.25h51.26l26.35,46.25Z" class="pmff-cube"/><path d="M137.94665,132.528l26.56-47.67,1.41-2.52-1.44-2.48-28.32-48.64h-59.61l-1.46,2.49005-58.26,98.84,58.27,98.48,1.44995,2.46h59.59l28.36-49.91,1.42-2.51-1.43005-2.49Zm20.77,46.05h-51.55l-24.88-43.53h51.34Zm-25.12-48.53h-51.36l25.29-45.19h51.26Zm-.31-93.83,25.41,43.64h-51.19l-25.2-43.64Zm-55.38,189.75-55.27-93.42,55.31-93.87,25.24,43.7-26.68,47.67-1.41,2.51,1.43,2.49,26.32,46.05Zm55.32,2.52h-51l24.96-44.91h51.56Z"/></svg></a>
         </div>
-        <div class="supported"><span class="caption">Supported by</span><a href="https://www.zh.ch/en/volkswirtschaftsdirektion/amt-fuer-wirtschaft/standortfoerderung.html" target="_blank" rel="noopener" aria-label="Innovation Zurich"><img class="logo-iz" src="images/innovation-zurich-logo.webp" width="900" height="477" alt="Innovation Zurich"></a><a href="https://www.hsgstartaccelerator.org/" target="_blank" rel="noopener" aria-label="HSG START Accelerator"><img class="logo-hsg" src="images/hsg-start-accelerator-logo.webp" width="777" height="160" alt="HSG START Accelerator"></a><a href="https://fh-hwz.ch/" target="_blank" rel="noopener" aria-label="HWZ University of Applied Sciences in Business Administration Zurich"><img class="logo-hwz" src="images/hwz-logo.webp" width="400" height="220" alt="HWZ"></a></div>
+        <div class="supported"><span class="caption">Supported by</span><a href="https://www.zh.ch/en/volkswirtschaftsdirektion/amt-fuer-wirtschaft/standortfoerderung.html" target="_blank" rel="noopener" aria-label="Innovation Zurich"><img class="logo-iz" src="images/innovation-zurich-logo.webp" width="900" height="477" alt="Innovation Zurich"></a><a href="https://www.hsgstartaccelerator.org/" target="_blank" rel="noopener" aria-label="HSG START Accelerator"><img class="logo-hsg" src="images/hsg-start-accelerator-logo.webp" width="777" height="160" alt="HSG START Accelerator"></a><a href="https://fh-hwz.ch/" target="_blank" rel="noopener" aria-label="HWZ University of Applied Sciences in Business Administration Zurich"><img class="logo-hwz" src="images/hwz-logo.webp" width="400" height="220" alt="HWZ"></a><a href="https://svc-stiftung.swiss/" target="_blank" rel="noopener" aria-label="SVC Foundation for Entrepreneurship"><picture><source srcset="images/svc-stiftung-logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo-svc" src="images/svc-stiftung-logo.svg" width="196" height="70" alt="SVC Foundation for Entrepreneurship"></picture></a></div>
       </div>
 
 
@@ -1114,12 +1207,12 @@ footer .brand { font-size:15px; color:var(--ink); }
       <div class="sec-head">
         <p class="eyebrow">For whom</p>
         <h2 class="h-sec">Startups that seek acceleration</h2>
-        <p class="lead">You have customers and revenue (typically CHF 200k–2.5M), but growth has plateaued or become hard to repeat, and now you want to accelerate. Ten startups are selected per cohort.</p>
+        <p class="lead">You have customers and revenue (typically CHF 200k–2.5M), but growth has plateaued or become hard to repeat, and now you want to accelerate. 10 startups are selected per cohort.</p>
       </div>
       <p class="who-label">Typical participants</p>
       <div class="profile">
         <div class="pf"><span class="pf-k">Model</span><span class="pf-v">B2B</span><span class="pf-s">occasionally B2C</span></div>
-        <div class="pf"><span class="pf-k">Company age</span><span class="pf-v">2–7 years</span></div>
+        <div class="pf"><span class="pf-k">Company age</span><span class="pf-v">2–7 years</span><span class="pf-s">minimum 1 year</span></div>
         <div class="pf"><span class="pf-k">Revenue</span><span class="pf-v">CHF 200k–2.5M</span><span class="pf-s">minimum CHF 50k</span></div>
       </div>
       <div class="verdict">
@@ -1199,7 +1292,7 @@ footer .brand { font-size:15px; color:var(--ink); }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The program</p>
-        <h2 class="h-sec">6-Month PMF Impact Program</h2>
+        <h2 class="h-sec">6-Month PMF Sprint Program</h2>
         <p class="lead"><strong class="hl">During the first two kick-off days</strong>, you’ll be equipped with the systematic method and the tools to iterate quickly and systematically.</p>
         <p class="lead"><strong class="hl">During the six months</strong>, you’ll be assisted in seven growth sprints, combining hands-on experimentation, insights from successful entrepreneurs, and peer learning.</p>
         <p class="lead"><strong class="hl">At the Demo Day</strong>, you’ll have the opportunity to present your case and pitch to SICTIC investors.</p>
@@ -1208,7 +1301,7 @@ footer .brand { font-size:15px; color:var(--ink); }
         <div class="kpi"><span class="n">2</span><span class="u">Days</span><p>of intensive, hands-on workshops</p></div>
         <div class="kpi"><span class="n">7</span><span class="u">Sprints</span><p>guided, with input from successful entrepreneurs and actionable feedback</p></div>
         <div class="kpi"><span class="n">10</span><span class="u">Startups</span><p>carefully selected</p></div>
-        <div class="kpi kpi--hl"><span class="n">1</span><span class="u">Demo Day</span><p>to pitch your case to selected investors</p></div>
+        <div class="kpi kpi--hl"><span class="n">1</span><span class="u">Demo Day</span><p>to pitch your case to SICTIC investors</p></div>
       </div>
       <div class="journey">
         <h3>Cohort 2027 – 6 months of acceleration</h3>
@@ -1266,7 +1359,7 @@ footer .brand { font-size:15px; color:var(--ink); }
         </div>
       </div>
       <div class="tfilter" role="group" aria-label="Filter testimonials">
-        <button type="button" class="chip is-on" data-f="all" aria-pressed="true">All (16)</button>
+        <button type="button" class="chip is-on" data-f="all" aria-pressed="true">All (15)</button>
         <button type="button" class="chip" data-f="relevance" aria-pressed="false">Relevance</button>
         <button type="button" class="chip" data-f="impact" aria-pressed="false">Impact</button>
         <button type="button" class="chip" data-f="quality" aria-pressed="false">Program quality</button>
@@ -1310,9 +1403,78 @@ footer .brand { font-size:15px; color:var(--ink); }
               <tr class="yours"><td>Your saving<span class="sub">From the calculator, based on your burn rate</span></td><td id="saving2">– CHF 150,000</td></tr>
             </tbody>
           </table>
+          <p class="svc-note"><b>Scholarships available:</b> The SVC Foundation supports selected entrepreneurs with CHF 1,500 per person, up to CHF 3,000 per startup. <a href="#scholarships">See the criteria →</a></p>
           <p class="team3"><b>Want to join with a team of three?</b> The program fee for each additional team member is CHF 1,000.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="scholarships">
+    <div class="wrap">
+      <div class="sch-head">
+        <div class="sec-head">
+          <p class="eyebrow">Scholarships</p>
+          <h2 class="h-sec">Up to 10 scholarships for selected entrepreneurs</h2>
+          <p class="lead">The SVC Foundation for Entrepreneurship provides up to 10 scholarships for participants of the Swiss PMF Academy 2027.</p>
+        </div>
+        <a class="sch-by" href="https://svc-stiftung.swiss/" target="_blank" rel="noopener" aria-label="SVC Foundation for Entrepreneurship"><span class="caption">Made possible by</span><picture><source srcset="images/svc-stiftung-logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo-svc" src="images/svc-stiftung-logo.svg" width="196" height="70" alt="SVC Foundation for Entrepreneurship"></picture></a>
+      </div>
+      <ul class="sch-facts">
+        <li><b>Up to 10</b><span>scholarships</span></li>
+        <li><b>CHF 1,500</b><span>per person</span><span class="sch-red">Up to 50% price covered</span></li>
+        <li><b>CHF 3,000</b><span>max. per startup</span><span class="sch-red">Up to 50% price covered</span></li>
+        <li><b>31 Dec 2026</b><span>application deadline</span></li>
+      </ul>
+      <h3 class="sch-crit-h">Selection criteria</h3>
+      <ol class="modules modules--4">
+          <li><span class="mk">Criterion</span><span class="mn">1</span><span class="mt">Entrepreneurial motivation</span><span class="md">What drives you to build your own company?</span></li>
+          <li><span class="mk">Criterion</span><span class="mn">2</span><span class="mt">Motivation to participate</span><span class="md">What do you want to achieve in the academy, and how will your startup benefit from in-depth knowledge of the PMF method?</span></li>
+          <li><span class="mk">Criterion</span><span class="mn">3</span><span class="mt">Benefit of the scholarship</span><span class="md">How would the scholarship make your participation possible?</span></li>
+          <li class="last"><span class="mk">Criterion</span><span class="mn">4</span><span class="mt">Experience as an entrepreneur</span><span class="md">Less than ten years of entrepreneurial experience or younger than 35. If neither applies, a scholarship is not possible.</span></li>
+      </ol>
+      <div class="sch-urgent"><span class="sch-urgent-k">First come, first reviewed</span><p>Applications are reviewed as they arrive. Once all scholarships are awarded, the call closes – even before the deadline.</p></div>
+      <div class="sch-cta" id="scholarship-apply">
+        <button type="button" class="btn btn--primary" data-svc-open>Apply for a scholarship <span class="arr" aria-hidden="true">→</span></button>
+        <span class="caption"><b>Apply early and be one of the first to be awarded an SVC scholarship.</b></span>
+      </div>
+      <dialog class="svc-modal" id="svc-modal" aria-labelledby="svc-modal-h">
+        <div class="svc-modal-head">
+          <div><p class="eyebrow">SVC scholarship</p><h3 id="svc-modal-h">Apply for a scholarship</h3></div>
+          <button type="button" class="svc-modal-x" data-svc-close aria-label="Close">×</button>
+        </div>
+        <div class="svc-modal-body">
+          <div id="svc-form"><p class="caption svc-loading">Loading the form…</p></div>
+          <p class="caption svc-fallback">Form not loading? Write to us at <a href="mailto:welcome@pmf-academy.ch?subject=Scholarship%20application%20%E2%80%93%20Swiss%20PMF%20Academy%202027">welcome@pmf-academy.ch</a>.</p>
+        </div>
+      </dialog>
+      <script>
+      (function () {
+        var dlg = document.getElementById("svc-modal"), loaded = false;
+        if (!dlg) return;
+        function load() {
+          if (loaded) return; loaded = true;
+          var s = document.createElement("script"); s.charset = "utf-8";
+          s.src = "https://js-eu1.hsforms.net/forms/embed/v2.js";
+          s.onload = function () {
+            var l = dlg.querySelector(".svc-loading"); if (l) l.remove();
+            window.hbspt && hbspt.forms.create({ portalId: "144176746", formId: "d5a86df2-100d-42d2-a6a3-097b7b88c3a9", region: "eu1", target: "#svc-form" });
+          };
+          s.onerror = function () { var l = dlg.querySelector(".svc-loading"); if (l) l.textContent = "The form could not be loaded."; };
+          document.head.appendChild(s);
+        }
+        function open(e) { if (e) e.preventDefault(); load(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); document.documentElement.classList.add("svc-lock"); if (window.pmfTrack) window.pmfTrack("scholarship_form_open"); }
+        function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); document.documentElement.classList.remove("svc-lock"); }
+        dlg.addEventListener("close", function () { document.documentElement.classList.remove("svc-lock"); });
+        document.addEventListener("click", function (e) {
+          var t = e.target;
+          if (t.closest && t.closest("[data-svc-open]")) open(e);
+          else if (t.closest && t.closest("[data-svc-close]")) close();
+          else if (t === dlg) close();
+        });
+        if (location.hash === "#apply-scholarship") open();
+      })();
+      </script>
     </div>
   </section>
 
@@ -1342,7 +1504,6 @@ footer .brand { font-size:15px; color:var(--ink); }
         <li><span class="pn">4</span><h3>Give feedback</h3><p>If it’s a fit, you give us feedback.</p></li>
         <li><span class="pn">5</span><h3>Get selected</h3><p>Only 10 startups are selected for the program.</p></li>
       </ol>
-      <p class="proc-note proc-note--ink">Only 10 startups are carefully selected to ensure quality and a strong fit with the program.</p>
     </div>
   </section>
 
@@ -1402,7 +1563,7 @@ footer .brand { font-size:15px; color:var(--ink); }
         <div class="faq-group">
           <div class="faq">
             <details><summary>When and where does the program take place?</summary>
-              <div class="fa"><p>The program runs from March to August 2027. In-person days take place in Zurich; the other sprints are online. Sprint sessions take place on Friday afternoons, about three weeks apart: in Zurich from 13:30 to 17:00, online from 14:30 to 16:30.</p>
+              <div class="fa"><p>The program runs from March to August 2027. In-person days take place in Zurich; the other sprints are online. Sprint sessions mostly take place on Friday afternoons (Sprint 3 on Wednesday, 5 May), about three weeks apart: in Zurich from 13:30 to 17:00, online from 14:30 to 16:30.</p>
               <ul class="sched">
                 <li class="ip"><b>4 &amp; 5 March 2027</b><span>Kick-off (2 days)</span><em>Zurich</em></li>
                 <li><b>26 March 2027</b><span>Sprint 1</span><em>Online</em></li>
@@ -1414,7 +1575,7 @@ footer .brand { font-size:15px; color:var(--ink); }
                 <li><b>13 August 2027</b><span>Sprint 7</span><em>Online</em></li>
                 <li class="ip"><b>19 August 2027</b><span>Investor Demo Day</span><em>Zurich</em></li>
               </ul></div></details>
-            <details><summary>How is the program structured?</summary><div class="fa"><p>Two kick-off days give you the essential tools, methods and frameworks. In seven growth sprints, you experiment, acquire customers and learn from experts and peers. At the Demo Day, you present your case and pitch to selected investors.</p></div></details>
+            <details><summary>How is the program structured?</summary><div class="fa"><p>Two kick-off days give you the essential tools, methods and frameworks. In seven growth sprints, you experiment, acquire customers and learn from experts and peers. At the Demo Day, you present your case and pitch to SICTIC investors.</p></div></details>
             <details><summary>Who are the guest speakers?</summary><div class="fa"><p>Experienced founders and investors such as Thomas Dübendorfer (SICTIC), Tobias Rein (GetYourGuide), Thomas Gabathuler (Get More Brain), Stefan Zanetti (Allthings, Pivotal) and Vincent Bieri (Nexthink) share their insights on Product-Market Fit.</p></div></details>
             <details><summary>Who runs the Swiss PMF Academy?</summary><div class="fa"><p>The academy is powered by SICTIC and PMF Factory and supported by Innovation Zurich.</p></div></details>
             <details><summary>Is my startup a fit?</summary><div class="fa"><p>Typical participants are B2B (occasionally B2C), 2–7 years in business, with CHF 200k–2.5M in revenue. You should not apply if your revenue is below CHF 50,000, you have less than six months of runway, or your company is a one-person show.</p></div></details>
@@ -1426,6 +1587,7 @@ footer .brand { font-size:15px; color:var(--ink); }
             <details><summary>Who should take part from my company?</summary><div class="fa"><p>Two key people from your leadership team, both committed to taking part throughout the six months.</p></div></details>
             <details><summary>Why are two participants needed?</summary><div class="fa"><p>One person alone is not enough to bring what you work on during the program back into the company. With two people, the knowledge and the changes take root in your team.</p></div></details>
             <details><summary>What does it cost?</summary><div class="fa"><p>CHF 3,950 per participant, so CHF 7,900 per company. A partner discount (SICTIC, Standortförderung Kanton Zürich, PMF Factory) and an early-bird discount (until 15 January 2027) of CHF 1,000 each bring the total to <b>CHF 5,900</b>.</p></div></details>
+            <details><summary>Are there scholarships?</summary><div class="fa"><p>Yes. The SVC Foundation for Entrepreneurship provides up to 10 scholarships of CHF 1,500 per person (up to CHF 3,000 per startup) for selected entrepreneurs with less than ten years of entrepreneurial experience or younger than 35. Applications are reviewed on a first-come, first-reviewed basis until all scholarships are awarded. <a href="#scholarships">See the criteria</a>.</p></div></details>
             <details><summary>How do I apply?</summary><div class="fa"><p>Fill in the short information form. We’ll get back to you and arrange a 20-minute call with Michael Sauter to see whether the academy is the right next step.</p><a class="btn btn--primary" href="info.html">Get more information <span class="arr" aria-hidden="true">→</span></a></div></details>
             <details><summary>Can I learn more before applying?</summary><div class="fa"><p>Yes. Take the PMF Check above, or <a href="https://share-eu1.hsforms.com/1mr8lliBuQYeUVpN2lhS3Tw2du7hm" target="_blank" rel="noopener">download the free e-book</a> with success stories from Bexio, Xovis and Cron.</p></div></details>
           </div>
@@ -1565,7 +1727,7 @@ footer .brand { font-size:15px; color:var(--ink); }
   qNavEl.innerHTML = '<button type="button" id="q-prev">← Back</button><span class="qhint">Pick the answer that fits best</span><button type="button" id="q-next">Next →</button>';
   form.appendChild(qNavEl);
   var qDoneEl = document.createElement("div"); qDoneEl.className = "qdone"; qDoneEl.hidden = true;
-  qDoneEl.innerHTML = '<p class="eyebrow">All 8 questions answered</p><h3 id="q-done-h"></h3><p id="q-done-t"></p><div class="qdone-cta"><a class="btn btn--primary" id="q-done-book" href="info.html">Get more information <span class="arr" aria-hidden="true">→</span></a><button type="button" class="btn btn--secondary" id="q-review">Review answers</button><button type="button" class="btn btn--secondary" id="q-restart">Start over</button></div>';
+  qDoneEl.innerHTML = '<p class="eyebrow">All 8 questions answered</p><h3 id="q-done-h"></h3><p id="q-done-t"></p><div class="q-bm" id="q-done-bm" hidden><p class="q-bm-t" id="q-done-bm-t"></p><div class="q-bm-bar" aria-hidden="true"><i id="q-done-bm-i"></i></div><p class="q-bm-s" id="q-done-bm-s" hidden></p><p class="caption" id="q-done-bm-c"></p></div><div class="qdone-cta"><button type="button" class="btn btn--secondary" id="q-review">Review answers</button><button type="button" class="btn btn--secondary" id="q-restart">Start over</button></div><div class="qmail" id="q-mail-box"><p class="qmail-h">Do you want more information about the Academy? Leave us your email and we’ll send it to you.</p><div class="qmail-row" id="q-mail-row"><input type="email" id="q-mail" autocomplete="email" inputmode="email" placeholder="you@company.ch" aria-label="Your email address"><button type="button" class="btn btn--primary" id="q-mail-send">Send me the info <span class="arr" aria-hidden="true">→</span></button></div><p class="qmail-err" id="q-mail-err" role="alert" hidden>Please enter a valid email address.</p><p class="caption" id="q-mail-note">We only use your email to send you information about the Academy. <a href="privacy.html">Privacy policy</a></p></div>';
   form.appendChild(qDoneEl);
   var qCur = 0, advTimer;
   function answered(i) { return !!sets[i].querySelector("input:checked"); }
@@ -1588,6 +1750,48 @@ footer .brand { font-size:15px; color:var(--ink); }
     qNavEl.hidden = true; qTopEl.hidden = true; qDoneEl.hidden = false;
     $("q-done-h").textContent = $("score-val").textContent + "/100 · " + $("score-head").textContent;
     $("q-done-t").textContent = $("score-text").textContent;
+    benchmark();
+  }
+  // Benchmark: compare this result with all other anonymous PMF Check results (Google Sheet)
+  var BM_MIN = 10, bmCache = null;
+  function benchmark() {
+    var box = $("q-done-bm"), pts = 0;
+    box.hidden = true;
+    for (var i = 0; i < sets.length; i++) { var c = sets[i].querySelector("input:checked"); if (!c) return; pts += Number(c.value); }
+    function render(d) {
+      if (!d || !d.ok || !(d.n >= BM_MIN) || !d.counts) return;
+      var below = 0; for (var k = 0; k < pts; k++) below += d.counts[k] || 0;
+      var pct = Math.round((below + 0.5 * (d.counts[pts] || 0)) / d.n * 100);
+      pct = Math.max(1, Math.min(99, pct));
+      $("q-done-bm-t").innerHTML = "Your score is higher than <b>" + pct + "%</b> of all startups that have taken the PMF Check.";
+      $("q-done-bm-i").style.left = pct + "%";
+      // Strongest signal: the question where this answer beats the most other startups
+      var sEl = $("q-done-bm-s"); sEl.hidden = true;
+      if (d.q && d.q.length === sets.length) {
+        var best = -1, bestP = -1, bestV = -1;
+        for (var qi = 0; qi < sets.length; qi++) {
+          var ck = sets[qi].querySelector("input:checked"); if (!ck) continue;
+          var v = Number(ck.value), qc = d.q[qi], tot = qc[0] + qc[1] + qc[2] + qc[3];
+          if (tot < BM_MIN) continue;
+          var lo = 0; for (var m = 0; m < v; m++) lo += qc[m];
+          var qp = (lo + 0.5 * qc[v]) / tot * 100;
+          if (qp > bestP || (qp === bestP && v > bestV)) { best = qi; bestP = qp; bestV = v; }
+        }
+        if (best >= 0 && bestV >= 2) {
+          var bp = Math.max(1, Math.min(99, Math.round(bestP)));
+          sEl.innerHTML = "Your strongest signal compared to others: <b>“" + questions[best].replace(/\.$/, "") + "”</b> – stronger than " + bp + "% of startups.";
+          sEl.hidden = false;
+        }
+      }
+      $("q-done-bm-c").textContent = "Compared with " + d.n + " anonymous results.";
+      box.hidden = false;
+    }
+    if (bmCache) return render(bmCache);
+    if (!window.fetch || !SHEET_URL) return;
+    fetch(SHEET_URL + "?stats=1&id=" + encodeURIComponent(visitorId))
+      .then(function (r) { return r.json(); })
+      .then(function (d) { bmCache = d; render(d); })
+      .catch(function () {});
   }
   function next() {
     for (var k = qCur + 1; k < sets.length; k++) if (!answered(k)) return show(k);
@@ -1604,6 +1808,19 @@ footer .brand { font-size:15px; color:var(--ink); }
   $("q-next").addEventListener("click", function () { if (qCur === sets.length - 1 && allDone()) showDone(); else show(qCur + 1); });
   $("q-review").addEventListener("click", function () { show(0, true); });
   $("q-restart").addEventListener("click", function () { $("reset").click(); });
+  function sendMail() {
+    var v = $("q-mail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $("q-mail-err").hidden = false; $("q-mail").focus(); return; }
+    $("q-mail-err").hidden = true;
+    var payload = { type: "info_request", email: v, page: location.href.split("#")[0] };
+    try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {}
+    track("info_email_submit");
+    $("q-mail-row").hidden = true;
+    $("q-mail-note").textContent = "Thank you! We’ll send more information about the Academy to " + v + ".";
+  }
+  $("q-mail-send").addEventListener("click", sendMail);
+  $("q-mail").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendMail(); } });
+  $("q-mail").addEventListener("input", function () { $("q-mail-err").hidden = true; });
   show(0);
   function update() {
     var n = 0, sum = 0;
