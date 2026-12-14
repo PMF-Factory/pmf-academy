@@ -1817,13 +1817,26 @@ html.svc-lock { overflow:hidden; }
   $("q-restart").addEventListener("click", function () { $("reset").click(); });
   function sendMail() {
     var v = $("q-mail").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $("q-mail-err").hidden = false; $("q-mail").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $("q-mail-err").textContent = "Please enter a valid email address."; $("q-mail-err").hidden = false; $("q-mail").focus(); return; }
     $("q-mail-err").hidden = true;
-    var payload = { type: "info_request", email: v, page: location.href.split("#")[0] };
-    try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }); } catch (e) {}
-    track("info_email_submit");
-    $("q-mail-row").hidden = true;
-    $("q-mail-note").textContent = "Thank you! We’ll send more information about the Academy to " + v + ".";
+    // Send the email to HubSpot (form "PMF Check – more information"); HubSpot notifies welcome@pmf-academy.ch
+    var HS_URL = "https://api-eu1.hsforms.com/submissions/v3/integration/submit/144176746/c59c5613-9e34-4c82-8266-a323b6c60c09";
+    var hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1];
+    var ctx = { pageUri: location.href.split("#")[0], pageName: "PMF Check – Swiss PMF Academy" };
+    if (hutk) ctx.hutk = hutk;
+    var btn = $("q-mail-send"); btn.disabled = true;
+    fetch(HS_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: [{ objectTypeId: "0-1", name: "email", value: v }], context: ctx }) })
+      .then(function (r) { if (!r.ok) throw new Error("HubSpot " + r.status); })
+      .then(function () {
+        track("info_email_submit");
+        $("q-mail-row").hidden = true;
+        $("q-mail-note").textContent = "Thank you! We’ll send more information about the Academy to " + v + ".";
+      })
+      .catch(function () {
+        btn.disabled = false;
+        $("q-mail-err").textContent = "Sorry, that didn’t work. Please try again or write to welcome@pmf-academy.ch.";
+        $("q-mail-err").hidden = false;
+      });
   }
   $("q-mail-send").addEventListener("click", sendMail);
   $("q-mail").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sendMail(); } });
