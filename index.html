@@ -416,6 +416,10 @@ body { background-image:linear-gradient(90deg, color-mix(in srgb, var(--page) 88
 body::before { content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--paper); }
 .site-head { position:sticky; top:env(safe-area-inset-top, 0px); z-index:9; background:color-mix(in srgb, var(--page) 92%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
 .site-head .wrap { display:flex; align-items:center; gap:var(--s6); height:64px; }
+.badge--svc-b { background:#14171a; border-color:#14171a; color:#fff; text-decoration:none; }
+.badge--svc-b:hover { background:var(--red); border-color:var(--red); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge--svc-b { background:#050607; border-color:#3a3f45; } }
+:root[data-theme="dark"] .badge--svc-b { background:#050607; border-color:#3a3f45; }
 .brand { display:flex; align-items:center; gap:var(--s3); text-decoration:none; font:700 18px/1 var(--font-display); letter-spacing:-.01em; }
 .cross { width:26px; height:26px; flex:none; display:block; }
 .cross .f { fill:var(--swiss-red); } .cross .c { fill:var(--swiss-white); }
@@ -1072,12 +1076,16 @@ footer .brand { font-size:15px; color:var(--ink); }
 .sch-by { display:grid; gap:var(--s2); justify-items:start; text-decoration:none; }
 .sch-by .logo-svc { height:64px; }
 .sch-facts { list-style:none; margin:0 0 var(--s8); padding:0; display:grid; grid-template-columns:repeat(2, 1fr); gap:2px; background:var(--line); border:2px solid var(--line); }
-@media (min-width:900px) { .sch-facts { grid-template-columns:repeat(4, 1fr); } }
+@media (max-width:899px) { .sch-facts li:last-child:nth-child(odd) { grid-column:1 / -1; } }
+@media (min-width:900px) { .sch-facts { grid-template-columns:repeat(3, 1fr); } }
 .sch-facts li { background:var(--paper); padding:var(--s6); display:grid; gap:var(--s1); align-content:start; }
 .sch-facts b { font:700 clamp(26px,3vw,36px)/1.1 var(--font-display); letter-spacing:-.02em; color:var(--red); }
 .sch-facts span { font-size:15px; line-height:22px; color:var(--ink-muted); }
 .sch-facts .sch-red { justify-self:start; margin-top:var(--s2); font:600 13px/18px var(--font-body); color:var(--red); background:var(--red-soft); padding:2px var(--s2); }
 .sch-crit-h { font-size:22px; line-height:28px; margin-bottom:var(--s4); }
+.sch-crit li div { display:grid; gap:2px; min-width:0; }
+.sch-crit li b { font:600 17px/26px var(--font-body); }
+.sch-crit li span { color:var(--ink-muted); font-size:16px; line-height:24px; max-width:80ch; }
 .sch-rule { margin-top:var(--s4); font-size:14px; line-height:20px; color:var(--ink-muted); max-width:80ch; }
 .sch-cta { margin-top:var(--s8); display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3) var(--s6); }
 .sch-cta .caption { font-size:14px; }
@@ -1150,6 +1158,7 @@ html.svc-lock { overflow:hidden; }
         <div class="badges">
           <span class="badge badge--red">Early-bird until 15 January 2027</span>
           <span class="badge">6-month sprint program</span>
+          <a class="badge badge--svc-b" href="#scholarships">SVC Scholarships</a>
         </div>
         <h1>Nail your PMF. <em>Accelerate your growth.</em></h1>
         <p class="hook">You have customers and revenue, but growth is harder than it should be?</p>
@@ -1424,16 +1433,15 @@ html.svc-lock { overflow:hidden; }
         <li><b>Up to 10</b><span>scholarships</span></li>
         <li><b>CHF 1,500</b><span>per person</span><span class="sch-red">Up to 50% price covered</span></li>
         <li><b>CHF 3,000</b><span>max. per startup</span><span class="sch-red">Up to 50% price covered</span></li>
-        <li><b>31 Dec 2026</b><span>application deadline</span></li>
       </ul>
       <h3 class="sch-crit-h">Selection criteria</h3>
-      <ol class="modules modules--4">
-          <li><span class="mk">Criterion</span><span class="mn">1</span><span class="mt">Entrepreneurial motivation</span><span class="md">What drives you to build your own company?</span></li>
-          <li><span class="mk">Criterion</span><span class="mn">2</span><span class="mt">Motivation to participate</span><span class="md">What do you want to achieve in the academy, and how will your startup benefit from in-depth knowledge of the PMF method?</span></li>
-          <li><span class="mk">Criterion</span><span class="mn">3</span><span class="mt">Benefit of the scholarship</span><span class="md">How would the scholarship make your participation possible?</span></li>
-          <li class="last"><span class="mk">Criterion</span><span class="mn">4</span><span class="mt">Experience as an entrepreneur</span><span class="md">Less than ten years of entrepreneurial experience or younger than 35. If neither applies, a scholarship is not possible.</span></li>
-      </ol>
-      <div class="sch-urgent"><span class="sch-urgent-k">First come, first reviewed</span><p>Applications are reviewed as they arrive. Once all scholarships are awarded, the call closes – even before the deadline.</p></div>
+      <ul class="ticks sch-crit">
+          <li><div><b>Entrepreneurial motivation</b><span>What drives you to build your own company?</span></div></li>
+          <li><div><b>Motivation to participate</b><span>What do you want to achieve in the academy, and how will your startup benefit from in-depth knowledge of the PMF method?</span></div></li>
+          <li><div><b>Benefit of the scholarship</b><span>How would the scholarship make your participation possible?</span></div></li>
+          <li><div><b>Experience as an entrepreneur</b><span>Less than ten years of entrepreneurial experience or younger than 35. If neither applies, a scholarship is not possible.</span></div></li>
+      </ul>
+      <div class="sch-urgent"><span class="sch-urgent-k">First come, first reviewed</span><p>Applications are reviewed as they arrive. Once all scholarships are awarded, the call closes.</p></div>
       <div class="sch-cta" id="scholarship-apply">
         <button type="button" class="btn btn--primary" data-svc-open>Apply for a scholarship <span class="arr" aria-hidden="true">→</span></button>
         <span class="caption"><b>Apply early and be one of the first to be awarded an SVC scholarship.</b></span>
@@ -1727,7 +1735,7 @@ html.svc-lock { overflow:hidden; }
   qNavEl.innerHTML = '<button type="button" id="q-prev">← Back</button><span class="qhint">Pick the answer that fits best</span><button type="button" id="q-next">Next →</button>';
   form.appendChild(qNavEl);
   var qDoneEl = document.createElement("div"); qDoneEl.className = "qdone"; qDoneEl.hidden = true;
-  qDoneEl.innerHTML = '<p class="eyebrow">All 8 questions answered</p><h3 id="q-done-h"></h3><p id="q-done-t"></p><div class="q-bm" id="q-done-bm" hidden><p class="q-bm-t" id="q-done-bm-t"></p><div class="q-bm-bar" aria-hidden="true"><i id="q-done-bm-i"></i></div><p class="q-bm-s" id="q-done-bm-s" hidden></p><p class="caption" id="q-done-bm-c"></p></div><div class="qdone-cta"><button type="button" class="btn btn--secondary" id="q-review">Review answers</button><button type="button" class="btn btn--secondary" id="q-restart">Start over</button></div><div class="qmail" id="q-mail-box"><p class="qmail-h">Do you want more information about the Academy? Leave us your email and we’ll send it to you.</p><div class="qmail-row" id="q-mail-row"><input type="email" id="q-mail" autocomplete="email" inputmode="email" placeholder="you@company.ch" aria-label="Your email address"><button type="button" class="btn btn--primary" id="q-mail-send">Send me the info <span class="arr" aria-hidden="true">→</span></button></div><p class="qmail-err" id="q-mail-err" role="alert" hidden>Please enter a valid email address.</p><p class="caption" id="q-mail-note">We only use your email to send you information about the Academy. <a href="privacy.html">Privacy policy</a></p></div>';
+  qDoneEl.innerHTML = '<p class="eyebrow">All 8 questions answered</p><h3 id="q-done-h"></h3><p id="q-done-t"></p><div class="q-bm" id="q-done-bm" hidden><p class="q-bm-t" id="q-done-bm-t"></p><div class="q-bm-bar" aria-hidden="true"><i id="q-done-bm-i"></i></div><p class="q-bm-s" id="q-done-bm-s" hidden></p></div><div class="qdone-cta"><button type="button" class="btn btn--secondary" id="q-review">Review answers</button><button type="button" class="btn btn--secondary" id="q-restart">Start over</button></div><div class="qmail" id="q-mail-box"><p class="qmail-h">Do you want more information about the Academy? Leave us your email and we’ll send it to you.</p><div class="qmail-row" id="q-mail-row"><input type="email" id="q-mail" autocomplete="email" inputmode="email" placeholder="you@company.ch" aria-label="Your email address"><button type="button" class="btn btn--primary" id="q-mail-send">Send me the info <span class="arr" aria-hidden="true">→</span></button></div><p class="qmail-err" id="q-mail-err" role="alert" hidden>Please enter a valid email address.</p><p class="caption" id="q-mail-note">We only use your email to send you information about the Academy. <a href="privacy.html">Privacy policy</a></p></div>';
   form.appendChild(qDoneEl);
   var qCur = 0, advTimer;
   function answered(i) { return !!sets[i].querySelector("input:checked"); }
@@ -1783,7 +1791,6 @@ html.svc-lock { overflow:hidden; }
           sEl.hidden = false;
         }
       }
-      $("q-done-bm-c").textContent = "Compared with " + d.n + " anonymous results.";
       box.hidden = false;
     }
     if (bmCache) return render(bmCache);
