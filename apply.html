@@ -691,6 +691,8 @@ footer .brand { font-size:15px; color:var(--ink); }
 #info .steps4 span { display:block; font-size:15px; line-height:22px; color:var(--ink-muted); margin-top:2px; }
 #info .info-mail { margin-top:var(--s6); font-size:15px; color:var(--ink-muted); }
 #info .info-mail a { color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+#info .steps4 li:last-child::before { background:var(--ink); color:var(--paper); }
+#info .steps4 li:first-child::before { background:var(--red); color:#fff; }
 #info .ap-sch { display:grid; gap:2px; margin-top:var(--s6); padding:var(--s3) var(--s4); background:var(--red-soft); border-left:3px solid var(--red); text-decoration:none; color:var(--ink); font-size:15px; line-height:22px; }
 #info .ap-sch b { color:var(--red); }
 #info .ap-sch:hover span { text-decoration:underline; }
@@ -747,7 +749,6 @@ footer .brand { font-size:15px; color:var(--ink); }
         <ol class="steps4">
           <li><div><b>Submit your application</b><span>Tell us about your startup and your PMF challenge.</span></div></li>
           <li><div><b>We review it</b><span>We get back to you as soon as possible.</span></div></li>
-          <li><div><b>Let’s have a call</b><span>Together, we’ll see whether the program is a good fit.</span></div></li>
           <li><div><b>Get selected</b><span>Only 10 startups are selected for the program.</span></div></li>
         </ol>
         <a class="ap-sch" href="index.html#scholarships"><b>SVC scholarship</b><span>Up to 50% of the price covered. See the criteria →</span></a>
