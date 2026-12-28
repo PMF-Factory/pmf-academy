@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://michaelsauter.notion.site; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com https://*.hs-scripts.com https://*.hscollectedforms.net https://*.hs-banner.com https://*.hs-analytics.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.hsforms.com https://*.hsforms.net https://*.hubspot.com https://*.hubspotusercontent-eu1.net; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.hsforms.com https://*.hsforms.net https://*.hubspot.com https://*.hubapi.com; frame-src https://michaelsauter.notion.site https://*.hsforms.net https://*.hsforms.com https://*.hubspot.com; form-action 'self' https://*.hsforms.com https://*.hubspot.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get More Information | Swiss PMF Academy</title>
@@ -691,14 +691,15 @@ footer .brand { font-size:15px; color:var(--ink); }
 #info .steps4 span { display:block; font-size:15px; line-height:22px; color:var(--ink-muted); margin-top:2px; }
 #info .info-mail { margin-top:var(--s6); font-size:15px; color:var(--ink-muted); }
 #info .info-mail a { color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
-/* Form card: our header, Notion form below (Notion's own title cropped, scaled to site size) */
+/* Form card: our header, HubSpot form below */
+#info .hs-wrap { padding:var(--s6); min-height:320px; }
+#info .hs-wrap .caption { color:#565e66; }
+@media (max-width:599px) { #info .hs-wrap { padding:var(--s4); } }
 #info .fcard { background:#ffffff; color:#14171a; border:1px solid var(--line); border-top:3px solid var(--red); box-shadow:0 18px 48px rgba(20,23,26,.08); }
 #info .fcard-h { display:flex; justify-content:space-between; align-items:baseline; gap:var(--s4); padding:var(--s6) var(--s6) var(--s4); border-bottom:1px solid #e6e8ea; }
 #info .fcard-h h2 { font-size:22px; line-height:28px; color:#14171a; }
 #info .fcard-h p { font-size:13px; color:#565e66; white-space:nowrap; }
-#info .if-wrap { --sc:.82; --crop:150px; --ih:1060px; overflow:hidden; height:calc((var(--ih) - var(--crop)) * var(--sc)); margin:var(--s2) var(--s2) 0; }
-#info .if-wrap iframe { position:relative; margin-top:calc(-1 * var(--crop) * var(--sc)); display:block; width:calc(100% / var(--sc)); height:var(--ih); border:0; background:#fff; transform:scale(var(--sc)); transform-origin:0 0; }
-@media (max-width:599px) { #info .if-wrap { --sc:.9; --ih:1280px; --crop:90px; margin:0; } #info .fcard-h { padding:var(--s4); } #info .fcard-h p { display:none; } }
+@media (max-width:599px) { #info .fcard-h { padding:var(--s4); } #info .fcard-h p { display:none; } }
 #info .fcard-f { padding:var(--s3) var(--s6) var(--s4); border-top:1px solid #e6e8ea; font-size:13px; color:#565e66; }
 #info .fcard-f a { color:#14171a; }
 @media (max-width:959px) { #info .fcard { order:-1; } }
@@ -729,7 +730,7 @@ footer .brand { font-size:15px; color:var(--ink); }
     <div class="info-head">
       <p class="eyebrow">Swiss PMF Academy · Cohort 2027</p>
       <h1>Interested in the PMF Academy? <span>Get more information</span></h1>
-      <p class="lead info-lead">Complete this <a href="https://michaelsauter.notion.site/73de543023be4172962ecef9643c1cfc" target="_blank" rel="noopener">form</a> to get more information about the next Swiss PMF Academy. You’ll also get a free copy of our book, <i>“Product-Market Fit – How to Build a Business That Scales”</i>.</p>
+      <p class="lead info-lead">Complete this <a href="#info-form">form</a> to get more information about the next Swiss PMF Academy. You’ll also get a free copy of our book, <i>“Product-Market Fit – How to Build a Business That Scales”</i>.</p>
     </div>
     <ul class="crit3" aria-label="Selection criteria">
       <li><b>Revenue</b><span>Minimum CHF 50,000</span></li>
@@ -751,8 +752,22 @@ footer .brand { font-size:15px; color:var(--ink); }
       </aside>
       <div class="fcard">
         <div class="fcard-h"><h2>Your details</h2><p>Takes about 2 minutes</p></div>
-        <div class="if-wrap"><iframe src="https://michaelsauter.notion.site/ebd/73de543023be4172962ecef9643c1cfc" title="Get more information about the Swiss PMF Academy"></iframe></div>
-        <p class="fcard-f">Form not loading? <a href="https://michaelsauter.notion.site/73de543023be4172962ecef9643c1cfc" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        <div class="hs-wrap" id="info-form"><p class="caption hs-loading">Loading the form…</p></div>
+        <p class="fcard-f">Form not loading? <a href="https://share-eu1.hsforms.com/1iIktzZH4SH6WUB60cbAWDA2du7hm" target="_blank" rel="noopener">Open it in a new tab</a> or write to us at <a href="mailto:welcome@pmf-academy.ch">welcome@pmf-academy.ch</a>.</p>
+        <script>
+        (function () {
+          var box = document.getElementById("info-form");
+          var s = document.createElement("script"); s.charset = "utf-8";
+          s.src = "https://js-eu1.hsforms.net/forms/embed/v2.js";
+          s.onload = function () {
+            var l = box.querySelector(".hs-loading"); if (l) l.remove();
+            window.hbspt && hbspt.forms.create({ portalId: "144176746", formId: "88892dcd-91f8-487e-9650-1eb471b0160c", region: "eu1", target: "#info-form",
+              onFormSubmitted: function () { if (window.pmfTrack) window.pmfTrack("info_form_submit"); } });
+          };
+          s.onerror = function () { var l = box.querySelector(".hs-loading"); if (l) l.textContent = "The form could not be loaded."; };
+          document.head.appendChild(s);
+        })();
+        </script>
       </div>
     </div>
   </div>
@@ -808,8 +823,8 @@ footer .brand { font-size:15px; color:var(--ink); }
     var a = e.target.closest && e.target.closest("a"); if (!a) return;
     var h = a.getAttribute("href") || "";
     if (h.indexOf("info.html") > -1) track("info_page_click", { link_text: a.textContent.trim().slice(0, 50), section: (function (el) { return el ? (el.id || el.className || el.tagName.toLowerCase()) : ""; })(a.closest("section, header, footer")) });
+    else if (h.indexOf("1iIktzZH4SH6WUB60cbAWDA2du7hm") > -1) track("info_form_open");
     else if (h.indexOf("hsforms.com") > -1) track("ebook_download_click");
-    else if (h.indexOf("notion.site") > -1) track("info_form_open");
   });
 
   // Mobile menu
